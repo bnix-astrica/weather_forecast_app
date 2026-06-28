@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nimbus — Weather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <header>
+    <div class="logo">nim<span>bus</span></div>
+    <div class="unit-toggle">
+      <button id="btnF" class="active" onclick="setUnit('F')">°F</button>
+      <button id="btnC" onclick="setUnit('C')">°C</button>
+    </div>
+  </header>
+
+  <!-- Search -->
+  <section class="search-section">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search city or zip code…" autocomplete="off" />
+      <button class="btn" onclick="handleSearch()">Search</button>
+    </div>
+  </section>
+
+  <!-- Error -->
+  <div class="error-msg" id="errorMsg"></div>
+
+  <!-- Loading -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p>Fetching weather data…</p>
+  </div>
+
+  <!-- Main weather -->
+  <section class="main-weather" id="mainWeather">
+    <div class="weather-hero" id="weatherHero">
+      <div class="hero-top">
+        <div class="hero-location">
+          <h2 id="cityName">—</h2>
+          <p id="cityCountry">—</p>
+        </div>
+        <div class="hero-actions">
+          <button class="save-btn" id="saveBtn" onclick="toggleSave()">
+            <span class="star">★</span>
+            <span id="saveBtnLabel">Save area</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-main">
+        <div class="weather-icon-big" id="heroIcon">—</div>
+        <div>
+          <div class="hero-temp" id="heroTemp">—</div>
+          <div class="hero-desc" id="heroDesc">—</div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="label">Feels Like</div>
+          <div class="value" id="statFeels">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Humidity</div>
+          <div class="value" id="statHumidity">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Wind</div>
+          <div class="value" id="statWind">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Visibility</div>
+          <div class="value" id="statVis">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Pressure</div>
+          <div class="value" id="statPressure">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">UV Index</div>
+          <div class="value" id="statUV">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GIPHY embed -->
+    <div class="giphy-section" id="giphySection">
+      <div class="giphy-inner">
+        <img id="giphyImg" src="" alt="weather gif">
+        <div class="giphy-credit">Powered by GIPHY</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Forecast -->
+  <section class="forecast-section" id="forecastSection">
+    <div class="section-title">7-Day Forecast</div>
+    <div class="forecast-grid" id="forecastGrid"></div>
+  </section>
+
+  <!-- Saved areas -->
+  <section class="saved-section" id="savedSection">
+    <div class="saved-header">
+      <div class="section-title" style="margin-bottom:0">Saved Areas</div>
+      <button class="btn-ghost" onclick="refreshSaved()">↻ Refresh all</button>
+    </div>
+    <div class="saved-grid" id="savedGrid"></div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
